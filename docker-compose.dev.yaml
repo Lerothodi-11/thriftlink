@@ -1,0 +1,32 @@
+services:
+    web:
+        image: nginx:latest
+
+        ports:
+            - "80:80"
+        volumes:
+        - ./app:/var/www/html
+        - ./nginx/conf.d:/etc/nginx/conf.d
+
+        depends_on:
+        - app
+
+    app:
+        build: 
+            dockerfile: ./dockerfile
+
+    db:
+        image: mysql:8.0
+        volumes:
+            - mysqldata:/var/lib/mysql
+            - ./app/clothingstore:/docker-entrypoint-initdb.d
+
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_USER: lera
+            MYSQL_PASSWORD: 1234
+            MYSQL_DATABASE: clothingstore  
+        
+volumes:
+    mysqldata:
