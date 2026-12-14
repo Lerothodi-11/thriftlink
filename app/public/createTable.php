@@ -3,7 +3,7 @@
 // Checks if tblUser exists, drops it if it does, recreates it, and loads data from userdata.txt
 
 // Include database connection
-require_once 'DBConn.php';
+require_once __DIR__ . '/../src/Database/DBConn.php';
 
 echo "<h2 style='font-family:Arial;'>createTable.php — ThriftLink / ClothingStore</h2>";
 

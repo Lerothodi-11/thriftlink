@@ -1,7 +1,7 @@
 <?php
 // admin_login.php — Administrator Login
 session_start();
-require_once 'DBConn.php';
+require_once __DIR__ . '/../src/Database/DBConn.php';
 
 if (isset($_SESSION['AdminID'])) {
     header("Location: admin_dashboard.php");
