@@ -9,7 +9,7 @@ if (isset($_SESSION['AdminID'])) {
     session_start();
 }
 
-require_once 'DBConn.php';
+require_once __DIR__ . '/../src/Database/DBConn.php';
 
 $error        = "";
 $loggedInUser = null;

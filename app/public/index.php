@@ -16,7 +16,12 @@ if (isset($_GET['logout'])) {
     exit();
 }
 
-require_once 'DBConn.php';
+require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../src/Database/DBConn.php';
+
+use App\Cache\RedisCache;
+
+$cache = new RedisCache();
 
 // ── Handle Add to Cart (PHP fallback) ─────────────────────────────────────────
 $cartMessage = "";
@@ -32,17 +37,25 @@ if (isset($_POST['add_to_cart'])) {
     }
 }
 
-// ── Fetch all clothes with seller info ────────────────────────────────────────
-$sql = "SELECT c.*, u.FullName AS SellerName, u.Location AS SellerLocation
-        FROM tblclothes c
-        JOIN tbluser u ON c.SellerID = u.UserID
-        ORDER BY c.DateListed DESC";
-$result  = mysqli_query($conn, $sql);
-$clothes = [];
-if ($result) {
-    while ($row = mysqli_fetch_assoc($result)) {
-        $clothes[] = $row;
+// ── Fetch all clothes with seller info (Redis cached) ─────────────────────────
+$cacheKey = 'thriftlink:clothes:all';
+$clothes  = $cache->get($cacheKey);
+
+if ($clothes === null) {
+    $sql = "SELECT c.*, u.FullName AS SellerName, u.Location AS SellerLocation
+            FROM tblclothes c
+            JOIN tbluser u ON c.SellerID = u.UserID
+            ORDER BY c.DateListed DESC";
+    $result  = mysqli_query($conn, $sql);
+    $clothes = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $clothes[] = $row;
+        }
     }
+
+    // Store in Redis for 300 seconds (5 minutes)
+    $cache->set($cacheKey, $clothes, 300);
 }
 
 // ── Category filter and search ────────────────────────────────────────────────

@@ -13,8 +13,20 @@ services:
 
     app:
         build: 
-            dockerfile: ./dockerfile
+            dockerfile: ./dockerfile    
 
+        volumes:
+            - ./app:/var/www/html    
+
+        environment:
+            MYSQL_HOST: db
+            MYSQL_PORT: ${MYSQL_PORT}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            MYSQL_DATABASE: ${MYSQL_DATABASE}
+            REDIS_HOST: cache
+            REDIS_PORT: ${REDIS_PORT}
+            
     db:
         image: mysql:8.0
         volumes:
@@ -26,7 +38,10 @@ services:
             MYSQL_ROOT_PASSWORD: root
             MYSQL_USER: lera
             MYSQL_PASSWORD: 1234
-            MYSQL_DATABASE: clothingstore  
+            MYSQL_DATABASE: clothingstore 
+
+    cache:
+        image: redis:latest 
         
 volumes:
     mysqldata:

@@ -2,7 +2,7 @@
 // loadClothingStore.php
 // Drops ALL tables in ClothingStore and recreates them with sample data
 
-require_once 'DBConn.php';
+require_once __DIR__ . '/../src/Database/DBConn.php';
 
 echo "<h2 style='font-family:Arial;'>loadClothingStore.php — Initialising ClothingStore Database</h2>";
 
