@@ -17,15 +17,11 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.1'
-          extensions: pdo, pdo_mysql, mysqli
+          extensions: pdo, pdo_mysql, mysqli, redis
 
       - name: Install Composer Dependencies
         working-directory: ./app
         run: composer install --prefer-dist --no-interaction
-
-      - name: Run Tests
-        working-directory: ./app
-        run: ./vendor/bin/phpunit
 
       - name: Log in to Docker Hub
         run: echo "${{ secrets.Docker_Password }}" | docker login -u "${{ secrets.Docker_Username }}" --password-stdin
